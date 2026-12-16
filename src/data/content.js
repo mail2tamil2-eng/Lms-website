@@ -3,16 +3,69 @@
 
 export const CATEGORIES = ['All', 'Design', 'AI & Data', 'Marketing', 'Photography', 'Video & 3D', 'Business']
 
-export const COURSES = [
-  { id: 1, title: 'UI/UX Design Foundations: Research to Prototype', cat: 'Design', level: 'Beginner', hours: 18, rating: 4.8, reviews: 2140, instructor: 'Sofia Ramirez', tag: 'Bestseller', img: '/images/c1-uiux.jpg', alt: 'Wireframes and a tablet showing an app design on a desk' },
-  { id: 2, title: 'Applied Generative AI for Everyday Work', cat: 'AI & Data', level: 'Intermediate', hours: 12, rating: 4.9, reviews: 1860, instructor: 'Mei Tanaka', tag: 'New', img: '/images/c2-genai.jpg', alt: 'Glowing network of connected nodes' },
-  { id: 3, title: 'Growth Marketing Strategy with Real Campaigns', cat: 'Marketing', level: 'All levels', hours: 9, rating: 4.7, reviews: 1320, instructor: 'Arjun Menon', img: '/images/c3-growth.jpg', alt: 'Team planning a campaign with sticky notes on glass' },
-  { id: 4, title: 'Golden Hour: Cinematic City Photography', cat: 'Photography', level: 'Beginner', hours: 7, rating: 4.8, reviews: 940, instructor: 'David Okafor', img: '/images/c4-photo.jpg', alt: 'Camera framing a city skyline at sunset' },
-  { id: 5, title: 'Motion Design Principles', cat: 'Video & 3D', level: 'Intermediate', hours: 10, rating: 4.9, reviews: 610, instructor: 'Sofia Ramirez', tag: 'New', img: '/images/c5-motion.jpg', alt: 'Colourful floating 3D shapes' },
-  { id: 6, title: 'SQL for Analysts: From Zero to Dashboards', cat: 'AI & Data', level: 'Beginner', hours: 14, rating: 4.8, reviews: 1520, instructor: 'Mei Tanaka', img: '/images/c6-sql.jpg', alt: 'Close-up of a glowing data network' },
-  { id: 7, title: 'Leading Teams Through Change', cat: 'Business', level: 'All levels', hours: 6, rating: 4.7, reviews: 780, instructor: 'Arjun Menon', img: '/images/c7-leading.jpg', alt: 'Team leader presenting to colleagues in an office at night' },
-  { id: 8, title: '3D Modelling for Product Shots', cat: 'Video & 3D', level: 'Beginner', hours: 11, rating: 4.6, reviews: 430, instructor: 'David Okafor', img: '/images/c8-3d.jpg', alt: 'Close-up of an orange 3D torus' },
+const IMG = {
+  design: ['/images/c1-uiux.jpg', 'Wireframes and a tablet showing an app design on a desk'],
+  ai: ['/images/c2-genai.jpg', 'Glowing network of connected nodes'],
+  data: ['/images/c6-sql.jpg', 'Close-up of a glowing data network'],
+  marketing: ['/images/c3-growth.jpg', 'Team planning a campaign with sticky notes on glass'],
+  photo: ['/images/c4-photo.jpg', 'Camera framing a city skyline at sunset'],
+  motion: ['/images/c5-motion.jpg', 'Colourful floating 3D shapes'],
+  three: ['/images/c8-3d.jpg', 'Close-up of an orange 3D torus'],
+  business: ['/images/c7-leading.jpg', 'Team leader presenting to colleagues in an office at night'],
+}
+
+const slugify = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const RAW = [
+  [1, 'UI/UX Design Foundations: Research to Prototype', 'Design', 'Beginner', 18, 4.8, 2140, 'Sofia Ramirez', 'Bestseller', 'design', 'Go from user interviews to a clickable prototype, using the same steps product teams use every week.', ['User research', 'Wireframing', 'Figma prototyping', 'Usability testing']],
+  [2, 'Applied Generative AI for Everyday Work', 'AI & Data', 'Intermediate', 12, 4.9, 1860, 'Mei Tanaka', 'New', 'ai', 'Use AI assistants to draft, summarise and analyse faster, and learn where they go wrong.', ['Prompt writing', 'AI for documents', 'AI for data', 'Responsible use']],
+  [3, 'Growth Marketing Strategy with Real Campaigns', 'Marketing', 'All levels', 9, 4.7, 1320, 'Arjun Menon', null, 'marketing', 'Plan, launch and measure campaigns with a simple growth loop you can reuse.', ['Growth loops', 'Channel testing', 'Funnels', 'Reporting']],
+  [4, 'Golden Hour: Cinematic City Photography', 'Photography', 'Beginner', 7, 4.8, 940, 'David Okafor', null, 'photo', 'Shoot moody city scenes at sunrise and sunset, then edit them into a consistent set.', ['Exposure', 'Composition', 'Light', 'Colour grading']],
+  [5, 'Motion Design Principles', 'Video & 3D', 'Intermediate', 10, 4.9, 610, 'Sofia Ramirez', 'New', 'motion', 'Learn timing, easing and choreography so your interfaces and videos feel alive.', ['Timing and easing', 'Choreography', 'Micro-interactions', 'Export for web']],
+  [6, 'SQL for Analysts: From Zero to Dashboards', 'AI & Data', 'Beginner', 14, 4.8, 1520, 'Mei Tanaka', null, 'data', 'Write queries that answer real business questions, then turn them into a dashboard.', ['SELECT and filters', 'Joins', 'Aggregations', 'Dashboards']],
+  [7, 'Leading Teams Through Change', 'Business', 'All levels', 6, 4.7, 780, 'Arjun Menon', null, 'business', 'Help your team through reorganisations, new tools and new goals without losing momentum.', ['Change planning', 'Clear communication', 'Handling resistance', 'Team rituals']],
+  [8, '3D Modelling for Product Shots', 'Video & 3D', 'Beginner', 11, 4.6, 430, 'David Okafor', null, 'three', 'Model, light and render clean product images for stores and ads.', ['Modelling basics', 'Materials', 'Studio lighting', 'Rendering']],
+  [9, 'Design Systems in Figma', 'Design', 'Intermediate', 13, 4.8, 1180, 'Sofia Ramirez', 'Bestseller', 'design', 'Build tokens, components and documentation that a whole product team can share.', ['Design tokens', 'Components and variants', 'Documentation', 'Handoff']],
+  [10, 'Accessible Interfaces for Everyone', 'Design', 'All levels', 6, 4.9, 540, 'Lena Fischer', null, 'design', 'Design and review screens that work for people using keyboards, screen readers and zoom.', ['Colour contrast', 'Keyboard flows', 'Screen readers', 'Accessible forms']],
+  [11, 'Python for Data Analysis', 'AI & Data', 'Beginner', 20, 4.8, 2310, 'Mei Tanaka', 'Bestseller', 'data', 'Clean, explore and chart data with Python and pandas, step by step.', ['Python basics', 'pandas', 'Data cleaning', 'Charts']],
+  [12, 'Machine Learning Without the Maths Panic', 'AI & Data', 'Intermediate', 16, 4.7, 870, 'Ravi Kumar', null, 'ai', 'Train, test and explain simple models, with intuition first and formulas second.', ['Supervised learning', 'Model evaluation', 'Feature design', 'Explaining results']],
+  [13, 'SEO and Content That Ranks', 'Marketing', 'Beginner', 8, 4.6, 990, 'Arjun Menon', null, 'marketing', 'Find what people search for and write pages that answer it well.', ['Keyword research', 'On-page SEO', 'Content briefs', 'Measuring results']],
+  [14, 'Brand Storytelling for Social Media', 'Marketing', 'All levels', 5, 4.7, 660, 'Lena Fischer', 'New', 'marketing', 'Turn your brand into short stories people want to watch, share and save.', ['Story structure', 'Short video', 'Content calendar', 'Community']],
+  [15, 'Portrait Photography with Natural Light', 'Photography', 'Beginner', 6, 4.8, 720, 'David Okafor', null, 'photo', 'Make flattering portraits using windows, shade and a single reflector.', ['Reading light', 'Posing', 'Lens choice', 'Retouching']],
+  [16, 'Mobile Photo Editing Masterclass', 'Photography', 'All levels', 4, 4.5, 380, 'Lena Fischer', null, 'photo', 'Edit photos on your phone that look like they came from a full studio setup.', ['Editing workflow', 'Presets', 'Colour', 'Sharing']],
+  [17, 'Video Editing for Creators', 'Video & 3D', 'Beginner', 9, 4.7, 1040, 'Sofia Ramirez', null, 'motion', 'Cut, pace and polish videos for YouTube, reels and course content.', ['Editing basics', 'Pacing', 'Sound', 'Titles and captions']],
+  [18, 'Product Management Essentials', 'Business', 'Intermediate', 12, 4.8, 1410, 'Ravi Kumar', 'Bestseller', 'business', 'Decide what to build, write clear specs and ship with your team.', ['Discovery', 'Prioritisation', 'Writing specs', 'Roadmaps']],
+  [19, 'Negotiation Skills at Work', 'Business', 'All levels', 5, 4.6, 590, 'Arjun Menon', null, 'business', 'Prepare for salary talks, vendor deals and tough meetings with a simple plan.', ['Preparation', 'Anchoring', 'Listening', 'Closing']],
+  [20, 'Excel to Insight: Spreadsheet Skills', 'AI & Data', 'Beginner', 8, 4.7, 1650, 'Ravi Kumar', null, 'data', 'Use formulas, pivot tables and charts to answer questions from your own data.', ['Formulas', 'Pivot tables', 'Lookups', 'Charts']],
 ]
+
+export const COURSES = RAW.map(([id, title, cat, level, hours, rating, reviews, instructor, tag, img, summary, skills]) => ({
+  id, slug: slugify(title), title, cat, level, hours, rating, reviews, instructor, tag,
+  img: IMG[img][0], alt: IMG[img][1], summary, skills,
+}))
+
+// Courses shown on the home page catalog
+export const FEATURED = COURSES.slice(0, 8)
+
+export const INSTRUCTORS = {
+  'Sofia Ramirez': 'Product designer who has led design teams at two software companies.',
+  'Mei Tanaka': 'Data lead who teaches analysts to work with SQL, Python and AI tools.',
+  'Arjun Menon': 'Marketing and team leader who has grown products from launch to scale.',
+  'David Okafor': 'Photographer and 3D artist who shoots for brands and travel magazines.',
+  'Lena Fischer': 'Designer and content creator focused on accessible, people-first work.',
+  'Ravi Kumar': 'Product manager and analyst who has shipped data products for ten years.',
+}
+
+// Sample outline built from each course's skills. Replace with each course's real curriculum.
+export function curriculum(course) {
+  const per = Math.max(3, Math.round((course.hours * 60) / (course.skills.length + 2) / 25))
+  const mod = (title, lessons) => ({ title, lessons })
+  return [
+    mod('Getting started', ['Welcome and how this course works', 'Set up your tools', 'Your first quick win']),
+    ...course.skills.map((s) => mod(s, Array.from({ length: Math.min(per, 5) }, (_, i) => (i === 0 ? `What ${s.toLowerCase()} means in practice` : i === 1 ? `Guided lab: ${s.toLowerCase()}` : i === 2 ? 'Common mistakes and fixes' : i === 3 ? 'Practice exercise' : 'Check your understanding')))),
+    mod('Final project', ['Project brief', 'Build your project', 'Mentor review and next steps']),
+  ]
+}
 
 export const LOGOS = ['northwind', 'LUMINA', 'kestrel', 'orbitly', 'Fernhill', 'meridian']
 

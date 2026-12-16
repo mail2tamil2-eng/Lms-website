@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, LayoutGroup, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react'
-import { CATEGORIES, COURSES, LOGOS } from '../data/content.js'
+import { CATEGORIES, COURSES, FEATURED, LOGOS } from '../data/content.js'
+import { CourseCard } from './course.jsx'
 import { Arrow, Check, Star, Play, Plus, Heart, Reveal, Magnetic, Counter, ease } from './ui.jsx'
 
 /* ---------- Nav ---------- */
-export function Nav({ audience, setAudience }) {
+export function Nav({ audience, setAudience, page }) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -16,19 +17,19 @@ export function Nav({ audience, setAudience }) {
   return (
     <header className={`nav${scrolled ? ' scrolled' : ''}`}>
       <div className="container nav-inner">
-        <a href="#top" className="logo" aria-label="Novac Learning home">
+        <a href="/" className="logo" aria-label="Novac Learning home">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0B" /><path d="M10 22V10l12 12V10" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span className="logo-text">Novac</span>
         </a>
         <AudienceSwitch audience={audience} setAudience={setAudience} />
         <nav className="nav-links" aria-label="Main">
-          <a href="#courses">Courses</a>
-          <a href="#how">How it works</a>
-          <a href="#pricing">Pricing</a>
+          <a href="/explore" aria-current={page === 'explore' || page === 'course' ? 'page' : undefined}>Explore</a>
+          <a href="/#how">How it works</a>
+          <a href="/#pricing">Pricing</a>
         </nav>
         <div className="nav-actions">
           <a href="#login" className="btn btn-ghost" style={{ height: 40 }}>Log in</a>
-          <Magnetic href="#join" className="btn btn-primary" style={{ height: 40 }}>{isTeams ? 'Book a demo' : 'Join free'}</Magnetic>
+          <Magnetic href="/#join" className="btn btn-primary" style={{ height: 40 }}>{isTeams ? 'Book a demo' : 'Join free'}</Magnetic>
         </div>
       </div>
     </header>
@@ -87,7 +88,7 @@ export function Hero({ copy, audience, setAudience }) {
               <motion.p className="lead" variants={fade(0.3)}>{copy.sub}</motion.p>
               <motion.div className="hero-cta" variants={fade(0.4)}>
                 <Magnetic href="#join" className="btn btn-primary">{copy.primary} <Arrow /></Magnetic>
-                <Magnetic href="#courses" className="btn btn-ghost">{copy.secondary}</Magnetic>
+                <Magnetic href="/explore" className="btn btn-ghost">{copy.secondary}</Magnetic>
               </motion.div>
               <motion.p className="hero-switch" variants={fade(0.5)}>
                 {copy.switchHint}{' '}
@@ -168,12 +169,7 @@ export function Marquee() {
 /* ---------- Catalog ---------- */
 export function Catalog({ toast }) {
   const [cat, setCat] = useState('All')
-  const [saved, setSaved] = useState({})
-  const list = COURSES.filter((c) => cat === 'All' || c.cat === cat)
-  const toggle = (c) => {
-    setSaved((s) => ({ ...s, [c.id]: !s[c.id] }))
-    toast(saved[c.id] ? 'Removed from saved' : 'Saved for later')
-  }
+  const list = FEATURED.filter((c) => cat === 'All' || c.cat === cat)
   return (
     <section id="courses" className="section">
       <div className="container">
@@ -182,10 +178,10 @@ export function Catalog({ toast }) {
             <div className="eyebrow">Catalog</div>
             <h2 className="h2">Pick what you want to learn</h2>
           </Reveal>
-          <Reveal delay={0.1}><a href="#courses" className="link">View all courses →</a></Reveal>
+          <Reveal delay={0.1}><a href={cat === 'All' ? '/explore' : `/explore?cat=${encodeURIComponent(cat)}`} className="link">View all {COURSES.length} courses →</a></Reveal>
         </div>
 
-        <LayoutGroup>
+        <LayoutGroup id="home-cat">
           <div className="filters" role="group" aria-label="Filter by category">
             {CATEGORIES.map((c) => (
               <button key={c} className="filter" aria-pressed={cat === c} onClick={() => setCat(c)}>
@@ -197,42 +193,7 @@ export function Catalog({ toast }) {
 
           <motion.div layout className="grid">
             <AnimatePresence mode="popLayout">
-              {list.map((c, i) => (
-                <motion.article
-                  key={c.id}
-                  layout
-                  className="card"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease, delay: i * 0.04 } }}
-                  exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
-                >
-                  <div className="card-media">
-                    <img src={c.img} alt={c.alt} loading="lazy" />
-                    {c.tag && <span className="card-tag">{c.tag}</span>}
-                    <motion.button
-                      className="save"
-                      onClick={() => toggle(c)}
-                      aria-pressed={!!saved[c.id]}
-                      aria-label={saved[c.id] ? `Remove ${c.title} from saved` : `Save ${c.title}`}
-                      whileTap={{ scale: 0.8 }}
-                    >
-                      <motion.span key={String(!!saved[c.id])} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 14 }} style={{ display: 'grid' }}>
-                        <Heart filled={!!saved[c.id]} />
-                      </motion.span>
-                    </motion.button>
-                    <button className="card-preview" onClick={() => toast(`Opening free preview of “${c.title}”`)}>
-                      <Play /> Preview free
-                    </button>
-                  </div>
-                  <div className="card-body">
-                    <h3 className="card-title">{c.title}</h3>
-                    <div className="card-meta">
-                      <span>{c.instructor} · {c.level} · {c.hours}h</span>
-                      <span className="rating"><Star />{c.rating}</span>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
+              {list.map((c, i) => <CourseCard key={c.id} course={c} toast={toast} index={i} />)}
             </AnimatePresence>
           </motion.div>
         </LayoutGroup>
@@ -443,14 +404,14 @@ export function Footer() {
             {Object.entries(cols).map(([h, items]) => (
               <div key={h}>
                 <h4>{h}</h4>
-                <ul>{items.map((i) => <li key={i}><a href="#top">{i}</a></li>)}</ul>
+                <ul>{items.map((i) => <li key={i}><a href={i === 'All courses' ? '/explore' : '#'}>{i}</a></li>)}</ul>
               </div>
             ))}
           </div>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Novac Learning. All data shown is sample content.</span>
-          <a href="#top" className="link">Back to top ↑</a>
+          <a href="#" className="link" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top ↑</a>
         </div>
       </div>
     </footer>
