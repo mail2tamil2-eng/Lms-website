@@ -1,7 +1,23 @@
 // All figures, ratings and quotes below are sample content for layout.
 // Replace them with real Novac data before launch.
 
-export const CATEGORIES = ['All', 'Design', 'AI & Data', 'Marketing', 'Photography', 'Video & 3D', 'Business']
+export const CATEGORIES = ['All', 'Business', 'Technology', 'Artificial Intelligence', 'Design', 'Marketing', 'Finance', 'Photography', 'Personal Development', 'Data Science', 'Animation & 3D', 'Leadership', 'Software Development']
+
+// Home page category tiles. Course counts are sample marketplace figures for layout.
+export const CATEGORY_TILES = [
+  { name: 'Business', count: 1120, icon: 'briefcase', tone: 'lavender' },
+  { name: 'Technology', count: 1480, icon: 'chip', tone: 'mint' },
+  { name: 'Artificial Intelligence', count: 640, icon: 'sparkle', tone: 'ink' },
+  { name: 'Design', count: 1240, icon: 'pen', tone: 'peach' },
+  { name: 'Marketing', count: 780, icon: 'megaphone', tone: 'butter' },
+  { name: 'Finance', count: 520, icon: 'bank', tone: 'plain' },
+  { name: 'Photography', count: 310, icon: 'camera', tone: 'butter' },
+  { name: 'Personal Development', count: 690, icon: 'sprout', tone: 'mint' },
+  { name: 'Data Science', count: 560, icon: 'chart', tone: 'lavender' },
+  { name: 'Animation & 3D', count: 280, icon: 'cube', tone: 'blue' },
+  { name: 'Leadership', count: 340, icon: 'users', tone: 'plain' },
+  { name: 'Software Development', count: 1360, icon: 'code', tone: 'peach' },
+]
 
 const IMG = {
   design: ['/images/c1-uiux.jpg', 'Wireframes and a tablet showing an app design on a desk'],
@@ -18,25 +34,34 @@ const slugify = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/
 
 const RAW = [
   [1, 'UI/UX Design Foundations: Research to Prototype', 'Design', 'Beginner', 18, 4.8, 2140, 'Sofia Ramirez', 'Bestseller', 'design', 'Go from user interviews to a clickable prototype, using the same steps product teams use every week.', ['User research', 'Wireframing', 'Figma prototyping', 'Usability testing']],
-  [2, 'Applied Generative AI for Everyday Work', 'AI & Data', 'Intermediate', 12, 4.9, 1860, 'Mei Tanaka', 'New', 'ai', 'Use AI assistants to draft, summarise and analyse faster, and learn where they go wrong.', ['Prompt writing', 'AI for documents', 'AI for data', 'Responsible use']],
+  [2, 'Applied Generative AI for Everyday Work', 'Artificial Intelligence', 'Intermediate', 12, 4.9, 1860, 'Mei Tanaka', 'New', 'ai', 'Use AI assistants to draft, summarise and analyse faster, and learn where they go wrong.', ['Prompt writing', 'AI for documents', 'AI for data', 'Responsible use']],
   [3, 'Growth Marketing Strategy with Real Campaigns', 'Marketing', 'All levels', 9, 4.7, 1320, 'Arjun Menon', null, 'marketing', 'Plan, launch and measure campaigns with a simple growth loop you can reuse.', ['Growth loops', 'Channel testing', 'Funnels', 'Reporting']],
   [4, 'Golden Hour: Cinematic City Photography', 'Photography', 'Beginner', 7, 4.8, 940, 'David Okafor', null, 'photo', 'Shoot moody city scenes at sunrise and sunset, then edit them into a consistent set.', ['Exposure', 'Composition', 'Light', 'Colour grading']],
-  [5, 'Motion Design Principles', 'Video & 3D', 'Intermediate', 10, 4.9, 610, 'Sofia Ramirez', 'New', 'motion', 'Learn timing, easing and choreography so your interfaces and videos feel alive.', ['Timing and easing', 'Choreography', 'Micro-interactions', 'Export for web']],
-  [6, 'SQL for Analysts: From Zero to Dashboards', 'AI & Data', 'Beginner', 14, 4.8, 1520, 'Mei Tanaka', null, 'data', 'Write queries that answer real business questions, then turn them into a dashboard.', ['SELECT and filters', 'Joins', 'Aggregations', 'Dashboards']],
-  [7, 'Leading Teams Through Change', 'Business', 'All levels', 6, 4.7, 780, 'Arjun Menon', null, 'business', 'Help your team through reorganisations, new tools and new goals without losing momentum.', ['Change planning', 'Clear communication', 'Handling resistance', 'Team rituals']],
-  [8, '3D Modelling for Product Shots', 'Video & 3D', 'Beginner', 11, 4.6, 430, 'David Okafor', null, 'three', 'Model, light and render clean product images for stores and ads.', ['Modelling basics', 'Materials', 'Studio lighting', 'Rendering']],
+  [5, 'Motion Design Principles', 'Animation & 3D', 'Intermediate', 10, 4.9, 610, 'Sofia Ramirez', 'New', 'motion', 'Learn timing, easing and choreography so your interfaces and videos feel alive.', ['Timing and easing', 'Choreography', 'Micro-interactions', 'Export for web']],
+  [6, 'SQL for Analysts: From Zero to Dashboards', 'Data Science', 'Beginner', 14, 4.8, 1520, 'Mei Tanaka', null, 'data', 'Write queries that answer real business questions, then turn them into a dashboard.', ['SELECT and filters', 'Joins', 'Aggregations', 'Dashboards']],
+  [7, 'Leading Teams Through Change', 'Leadership', 'All levels', 6, 4.7, 780, 'Arjun Menon', null, 'business', 'Help your team through reorganisations, new tools and new goals without losing momentum.', ['Change planning', 'Clear communication', 'Handling resistance', 'Team rituals']],
+  [8, '3D Modelling for Product Shots', 'Animation & 3D', 'Beginner', 11, 4.6, 430, 'David Okafor', null, 'three', 'Model, light and render clean product images for stores and ads.', ['Modelling basics', 'Materials', 'Studio lighting', 'Rendering']],
   [9, 'Design Systems in Figma', 'Design', 'Intermediate', 13, 4.8, 1180, 'Sofia Ramirez', 'Bestseller', 'design', 'Build tokens, components and documentation that a whole product team can share.', ['Design tokens', 'Components and variants', 'Documentation', 'Handoff']],
   [10, 'Accessible Interfaces for Everyone', 'Design', 'All levels', 6, 4.9, 540, 'Lena Fischer', null, 'design', 'Design and review screens that work for people using keyboards, screen readers and zoom.', ['Colour contrast', 'Keyboard flows', 'Screen readers', 'Accessible forms']],
-  [11, 'Python for Data Analysis', 'AI & Data', 'Beginner', 20, 4.8, 2310, 'Mei Tanaka', 'Bestseller', 'data', 'Clean, explore and chart data with Python and pandas, step by step.', ['Python basics', 'pandas', 'Data cleaning', 'Charts']],
-  [12, 'Machine Learning Without the Maths Panic', 'AI & Data', 'Intermediate', 16, 4.7, 870, 'Ravi Kumar', null, 'ai', 'Train, test and explain simple models, with intuition first and formulas second.', ['Supervised learning', 'Model evaluation', 'Feature design', 'Explaining results']],
+  [11, 'Python for Data Analysis', 'Data Science', 'Beginner', 20, 4.8, 2310, 'Mei Tanaka', 'Bestseller', 'data', 'Clean, explore and chart data with Python and pandas, step by step.', ['Python basics', 'pandas', 'Data cleaning', 'Charts']],
+  [12, 'Machine Learning Without the Maths Panic', 'Artificial Intelligence', 'Intermediate', 16, 4.7, 870, 'Ravi Kumar', null, 'ai', 'Train, test and explain simple models, with intuition first and formulas second.', ['Supervised learning', 'Model evaluation', 'Feature design', 'Explaining results']],
   [13, 'SEO and Content That Ranks', 'Marketing', 'Beginner', 8, 4.6, 990, 'Arjun Menon', null, 'marketing', 'Find what people search for and write pages that answer it well.', ['Keyword research', 'On-page SEO', 'Content briefs', 'Measuring results']],
   [14, 'Brand Storytelling for Social Media', 'Marketing', 'All levels', 5, 4.7, 660, 'Lena Fischer', 'New', 'marketing', 'Turn your brand into short stories people want to watch, share and save.', ['Story structure', 'Short video', 'Content calendar', 'Community']],
   [15, 'Portrait Photography with Natural Light', 'Photography', 'Beginner', 6, 4.8, 720, 'David Okafor', null, 'photo', 'Make flattering portraits using windows, shade and a single reflector.', ['Reading light', 'Posing', 'Lens choice', 'Retouching']],
   [16, 'Mobile Photo Editing Masterclass', 'Photography', 'All levels', 4, 4.5, 380, 'Lena Fischer', null, 'photo', 'Edit photos on your phone that look like they came from a full studio setup.', ['Editing workflow', 'Presets', 'Colour', 'Sharing']],
-  [17, 'Video Editing for Creators', 'Video & 3D', 'Beginner', 9, 4.7, 1040, 'Sofia Ramirez', null, 'motion', 'Cut, pace and polish videos for YouTube, reels and course content.', ['Editing basics', 'Pacing', 'Sound', 'Titles and captions']],
+  [17, 'Video Editing for Creators', 'Animation & 3D', 'Beginner', 9, 4.7, 1040, 'Sofia Ramirez', null, 'motion', 'Cut, pace and polish videos for YouTube, reels and course content.', ['Editing basics', 'Pacing', 'Sound', 'Titles and captions']],
   [18, 'Product Management Essentials', 'Business', 'Intermediate', 12, 4.8, 1410, 'Ravi Kumar', 'Bestseller', 'business', 'Decide what to build, write clear specs and ship with your team.', ['Discovery', 'Prioritisation', 'Writing specs', 'Roadmaps']],
-  [19, 'Negotiation Skills at Work', 'Business', 'All levels', 5, 4.6, 590, 'Arjun Menon', null, 'business', 'Prepare for salary talks, vendor deals and tough meetings with a simple plan.', ['Preparation', 'Anchoring', 'Listening', 'Closing']],
-  [20, 'Excel to Insight: Spreadsheet Skills', 'AI & Data', 'Beginner', 8, 4.7, 1650, 'Ravi Kumar', null, 'data', 'Use formulas, pivot tables and charts to answer questions from your own data.', ['Formulas', 'Pivot tables', 'Lookups', 'Charts']],
+  [19, 'Negotiation Skills at Work', 'Personal Development', 'All levels', 5, 4.6, 590, 'Arjun Menon', null, 'business', 'Prepare for salary talks, vendor deals and tough meetings with a simple plan.', ['Preparation', 'Anchoring', 'Listening', 'Closing']],
+  [20, 'Excel to Insight: Spreadsheet Skills', 'Finance', 'Beginner', 8, 4.7, 1650, 'Ravi Kumar', null, 'data', 'Use formulas, pivot tables and charts to answer questions from your own data.', ['Formulas', 'Pivot tables', 'Lookups', 'Charts']],
+  [21, 'Personal Finance and Investing Basics', 'Finance', 'Beginner', 7, 4.7, 1290, 'Ravi Kumar', null, 'data', 'Build a budget, an emergency fund and a simple long-term investing plan.', ['Budgeting', 'Saving goals', 'Index funds', 'Risk']],
+  [22, 'Financial Modelling in Spreadsheets', 'Finance', 'Intermediate', 12, 4.8, 640, 'Ravi Kumar', null, 'data', 'Model revenue, costs and cash flow so you can test business decisions before you make them.', ['Three statements', 'Forecasting', 'Scenarios', 'Valuation basics']],
+  [23, 'Cloud Computing Fundamentals', 'Technology', 'Beginner', 10, 4.7, 1730, 'Ravi Kumar', 'Bestseller', 'ai', 'Understand servers, storage, networks and costs in the cloud, without the jargon.', ['Cloud basics', 'Storage and compute', 'Networking', 'Cost control']],
+  [24, 'Cybersecurity Essentials for Everyone', 'Technology', 'All levels', 5, 4.8, 2050, 'Lena Fischer', null, 'data', 'Protect your accounts, devices and company data from the most common attacks.', ['Passwords and 2FA', 'Phishing', 'Safe devices', 'Incident reporting']],
+  [25, 'JavaScript for Complete Beginners', 'Software Development', 'Beginner', 16, 4.8, 2480, 'Mei Tanaka', 'Bestseller', 'ai', 'Write your first programs and make web pages respond to clicks and typing.', ['Variables and types', 'Functions', 'The DOM', 'Debugging']],
+  [26, 'Building Web Apps with React', 'Software Development', 'Intermediate', 18, 4.9, 1310, 'Sofia Ramirez', 'New', 'design', 'Build a real app with components, state and data fetching, then ship it online.', ['Components', 'State and props', 'Data fetching', 'Deployment']],
+  [27, 'Productivity and Focus at Work', 'Personal Development', 'All levels', 4, 4.6, 980, 'Lena Fischer', null, 'business', 'Plan your week, protect deep work time and finish what matters most.', ['Weekly planning', 'Deep work', 'Saying no', 'Habits']],
+  [28, 'Starting a Small Business', 'Business', 'Beginner', 9, 4.7, 870, 'Arjun Menon', null, 'marketing', 'Test an idea, find first customers and set up the basics of a small business.', ['Idea testing', 'First customers', 'Pricing', 'Simple finances']],
+  [29, 'Coaching Skills for Managers', 'Leadership', 'Intermediate', 6, 4.8, 520, 'Arjun Menon', null, 'business', 'Run one-to-ones that help people grow, with questions and feedback that land.', ['One-to-ones', 'Powerful questions', 'Feedback', 'Growth plans']],
 ]
 
 export const COURSES = RAW.map(([id, title, cat, level, hours, rating, reviews, instructor, tag, img, summary, skills]) => ({
@@ -87,7 +112,7 @@ export const COPY = {
     stats: [
       { value: 87, suffix: '%', label: 'of sample learners used a new skill at work within a month' },
       { value: 4.8, suffix: '', decimals: 1, label: 'average sample course rating' },
-      { value: 6, suffix: '', label: 'categories, from design to leadership' },
+      { value: 12, suffix: '', label: 'categories, from design to software' },
     ],
     quotes: [
       { q: 'We could finally show leadership which skills had grown.', who: 'Sample L&D lead', role: 'Team plan' },

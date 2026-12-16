@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, LayoutGroup, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react'
-import { CATEGORIES, COURSES, FEATURED, LOGOS } from '../data/content.js'
+import { CATEGORIES, CATEGORY_TILES, COURSES, FEATURED, LOGOS } from '../data/content.js'
 import { CourseCard } from './course.jsx'
-import { Arrow, Check, Star, Play, Plus, Heart, Reveal, Magnetic, Counter, ease } from './ui.jsx'
+import { Arrow, Check, Plus, Reveal, Magnetic, Counter, CatIcon, ease } from './ui.jsx'
 
 /* ---------- Nav ---------- */
 export function Nav({ audience, setAudience, page }) {
@@ -28,8 +28,8 @@ export function Nav({ audience, setAudience, page }) {
           <a href="/#pricing">Pricing</a>
         </nav>
         <div className="nav-actions">
-          <a href="#login" className="btn btn-ghost" style={{ height: 40 }}>Log in</a>
-          <Magnetic href="/#join" className="btn btn-primary" style={{ height: 40 }}>{isTeams ? 'Book a demo' : 'Join free'}</Magnetic>
+          <a href="/login" className="btn btn-ghost" style={{ height: 40 }}>Log in</a>
+          <Magnetic href={isTeams ? '/#join' : '/signup'} className="btn btn-primary" style={{ height: 40 }}>{isTeams ? 'Book a demo' : 'Join free'}</Magnetic>
         </div>
       </div>
     </header>
@@ -87,7 +87,7 @@ export function Hero({ copy, audience, setAudience }) {
               </h1>
               <motion.p className="lead" variants={fade(0.3)}>{copy.sub}</motion.p>
               <motion.div className="hero-cta" variants={fade(0.4)}>
-                <Magnetic href="#join" className="btn btn-primary">{copy.primary} <Arrow /></Magnetic>
+                <Magnetic href={audience === 'teams' ? '#join' : '/signup'} className="btn btn-primary">{copy.primary} <Arrow /></Magnetic>
                 <Magnetic href="/explore" className="btn btn-ghost">{copy.secondary}</Magnetic>
               </motion.div>
               <motion.p className="hero-switch" variants={fade(0.5)}>
@@ -166,6 +166,50 @@ export function Marquee() {
   )
 }
 
+/* ---------- Categories ---------- */
+export function Categories() {
+  return (
+    <section id="categories" className="section cats-section">
+      <div className="container">
+        <div className="section-head">
+          <Reveal>
+            <div className="eyebrow">Explore</div>
+            <h2 className="h2">Twelve places to start</h2>
+            <p className="lead" style={{ marginTop: 16 }}>Pick a field. Every category mixes short skills courses with longer career paths.</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Magnetic href="/explore" className="btn btn-ghost">All categories <Arrow /></Magnetic>
+          </Reveal>
+        </div>
+        <div className="cats">
+          {CATEGORY_TILES.map((t, i) => (
+            <motion.a
+              key={t.name}
+              href={`/explore?cat=${encodeURIComponent(t.name)}`}
+              className={`cat tone-${t.tone}`}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, ease, delay: (i % 6) * 0.05 + Math.floor(i / 6) * 0.08 }}
+              whileHover="hover"
+              whileTap={{ scale: 0.97 }}
+            >
+              <motion.span className="cat-icon" variants={{ hover: { rotate: -8, scale: 1.08 } }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>
+                <CatIcon name={t.icon} />
+              </motion.span>
+              <span className="cat-text">
+                <strong>{t.name}</strong>
+                <span>{t.count.toLocaleString('en-US')} courses</span>
+              </span>
+              <span className="cat-go"><Arrow /></span>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ---------- Catalog ---------- */
 export function Catalog({ toast }) {
   const [cat, setCat] = useState('All')
@@ -183,7 +227,7 @@ export function Catalog({ toast }) {
 
         <LayoutGroup id="home-cat">
           <div className="filters" role="group" aria-label="Filter by category">
-            {CATEGORIES.map((c) => (
+            {CATEGORIES.filter((c) => c === 'All' || FEATURED.some((f) => f.cat === c)).map((c) => (
               <button key={c} className="filter" aria-pressed={cat === c} onClick={() => setCat(c)}>
                 {cat === c && <motion.span layoutId="cat-pill" className="pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                 <span>{c}</span>

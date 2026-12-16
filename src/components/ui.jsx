@@ -118,3 +118,24 @@ export function useToast() {
   )
   return [show, node]
 }
+
+/* Category icons (24px stroke) */
+const CAT_PATHS = {
+  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M9 7v13M15 7v13" /></>,
+  chip: <><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></>,
+  sparkle: <><path d="M10 3.5l1.6 4.4a2 2 0 0 0 1.2 1.2l4.4 1.6-4.4 1.6a2 2 0 0 0-1.2 1.2L10 17.9l-1.6-4.4a2 2 0 0 0-1.2-1.2L2.8 10.7l4.4-1.6a2 2 0 0 0 1.2-1.2z" /><path d="M18 3v4M16 5h4M18.5 16v3M17 17.5h3" /></>,
+  pen: <><path d="M12 19l7-7 2 2-7 7z" /><path d="M18 13l-1.5-7.5L4 3l2.5 12.5L13 17z" /><path d="M4 3l7.6 7.6" /><circle cx="11" cy="11" r="1.6" /></>,
+  megaphone: <><path d="M3 10v4a1 1 0 0 0 1 1h3l5 4V5L7 9H4a1 1 0 0 0-1 1z" /><path d="M16 8.5a5 5 0 0 1 0 7M7 15l1.5 5" /></>,
+  bank: <><path d="M3 9.5L12 4l9 5.5M4 20h16M5 10v8M9.5 10v8M14.5 10v8M19 10v8" /></>,
+  camera: <><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" /><circle cx="12" cy="13" r="3.5" /></>,
+  sprout: <><path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" /></>,
+  chart: <><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" /></>,
+  cube: <><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></>,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5" /></>,
+  code: <><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></>,
+}
+export const CatIcon = ({ name, size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {CAT_PATHS[name]}
+  </svg>
+)

@@ -12,7 +12,7 @@ const SORTS = [
   ['rating', 'Highest rated'],
   ['short', 'Shortest first'],
 ]
-const SUGGESTIONS = ['AI', 'Figma', 'SQL', 'Photography', 'Leadership', 'Python']
+const SUGGESTIONS = ['AI', 'Figma', 'Python', 'React', 'Leadership', 'Investing']
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -91,7 +91,7 @@ export default function Explore({ search, toast }) {
         <motion.header className="page-head" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
           <div className="eyebrow">Explore</div>
           <h1 className="page-title">Find your next course</h1>
-          <p className="lead">{COURSES.length} courses across design, data, marketing, photography, video and business.</p>
+          <p className="lead">{COURSES.length} courses across {CATEGORIES.length - 1} categories, from design and AI to finance and software.</p>
         </motion.header>
 
         <motion.div className="search" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.08 }}>

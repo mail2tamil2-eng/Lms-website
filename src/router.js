@@ -33,6 +33,8 @@ export function useLocation() {
 
 export function match(path) {
   if (path === '/' || path === '') return { page: 'home' }
+  if (path === '/login') return { page: 'login' }
+  if (path === '/signup') return { page: 'signup' }
   if (path === '/explore' || path === '/courses' || path === '/courses/') return { page: 'explore' }
   const m = path.match(/^\/courses\/([^/]+)\/?$/)
   if (m) return { page: 'course', slug: decodeURIComponent(m[1]) }

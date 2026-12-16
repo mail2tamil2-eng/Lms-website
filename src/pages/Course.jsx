@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react'
 import { COURSES, INSTRUCTORS, curriculum } from '../data/content.js'
 import { CourseCard, SaveButton } from '../components/course.jsx'
 import { Arrow, Check, Play, Plus, Star, Reveal, Magnetic, ease } from '../components/ui.jsx'
+import { navigate } from '../router.js'
 
 const fmt = (n) => n.toLocaleString('en-US')
 
@@ -16,7 +17,7 @@ export default function Course({ slug, audience, toast }) {
     ...COURSES.filter((c) => c.cat === course.cat && c.id !== course.id),
     ...COURSES.filter((c) => c.cat !== course.cat),
   ].slice(0, 4)
-  const enroll = () => toast(`Enrolled in “${course.title}” — find it in My learning`)
+  const enroll = () => navigate(`/signup?next=${encodeURIComponent(`/courses/${course.slug}`)}`)
   const preview = () => toast(`Opening free preview of “${course.title}”`)
 
   return (
